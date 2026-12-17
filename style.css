@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.viewport-lock {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.canvas-stage {
+  position: relative;
+  width: min(100vw - 24px, calc((100dvh - 24px) * 1.333));
+  aspect-ratio: 4 / 3;
+  max-height: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  user-select: none;
+}
+
+.bg-wood-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.interactive-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.handwriting-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 3;
+}
+
+.handwriting-img[data-label-for="beef"] {
+  transform: translateY(-4%);
+}
+
+.handwriting-img.is-visible {
+  opacity: 1;
+}
+
+.tomato-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  z-index: 4;
+}
+
+.tomato-hotspot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tomato-hotspot:hover,
+.tomato-hotspot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.15);
+  outline: none;
+  z-index: 5;
+}
